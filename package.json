@@ -6,10 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "twilio:ws": "ts-node src/app/api/twilio/media-stream-server.ts",
+    "twilio:ws:prod": "node dist/app/api/twilio/media-stream-server.js",
+    "start:all": "./start-all.sh",
+    "stop:all": "./stop-all.sh",
+    "show:urls": "cat ngrok-urls.log 2>/dev/null || echo 'No URLs logged yet. Run: npm run start:all'",
+    "webapp:url": "cat webapp-url.txt 2>/dev/null || echo 'No web app URL found. Run: npm run start:all'",
+    "url": "./show-url.sh"
   },
+  "type": "module",
   "dependencies": {
-    "@openai/agents": "^0.0.5",
+    "@openai/agents": "0.0.4",
+    "@openai/agents-extensions": "0.2.0",
     "@radix-ui/react-icons": "^1.3.2",
     "dotenv": "^16.4.7",
     "next": "^15.3.1",
@@ -17,18 +26,22 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^9.0.3",
+    "twilio": "^5.12.0",
     "uuid": "^11.0.4",
-    "zod": "^3.24.1"
+    "ws": "^8.19.0",
+    "zod": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
     "eslint": "^9",
     "eslint-config-next": "15.1.4",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5"
   }
 }
