@@ -9,6 +9,11 @@ import Image from "next/image";
 import Transcript from "./components/Transcript";
 import Events from "./components/Events";
 import BottomToolbar from "./components/BottomToolbar";
+import AgentManager from "./components/AgentManager";
+
+import Dashboard from "./components/Dashboard";
+import MakeCall from "./components/MakeCall";
+import FlowEditorModal from "./components/flow-editor/FlowEditorModal";
 
 // Types
 import { SessionStatus } from "@/app/types";
@@ -66,6 +71,12 @@ function App() {
   const [selectedAgentConfigSet, setSelectedAgentConfigSet] = useState<
     RealtimeAgent[] | null
   >(null);
+  const [showAgentManager, setShowAgentManager] = useState<boolean>(false);
+
+  const [showDashboard, setShowDashboard] = useState<boolean>(false);
+  const [showMakeCall, setShowMakeCall] = useState<boolean>(false);
+  const [showPhoneAgentConfig, setShowPhoneAgentConfig] = useState<boolean>(false);
+  const [customAgentSet, setCustomAgentSet] = useState<RealtimeAgent[] | null>(null);
 
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
   // Ref to identify whether the latest agent switch came from an automatic handoff
@@ -133,7 +144,97 @@ function App() {
 
   useHandleSessionHistory();
 
+  // Încarcă agenții salvați din localStorage la mount
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
+    const savedAgentSet = localStorage.getItem('selectedAgentSet');
+    if (savedAgentSet) {
+      try {
+        const agentNames = JSON.parse(savedAgentSet);
+        
+        // Caută agenții în toate seturile disponibile
+        const foundAgents: RealtimeAgent[] = [];
+        
+        // Caută în scenarii predefinite
+        Object.values(allAgentSets).forEach(agentSet => {
+          agentSet.forEach(agent => {
+            if (agentNames.includes(agent.name) && !foundAgents.find(a => a.name === agent.name)) {
+              foundAgents.push(agent);
+            }
+          });
+        });
+        
+        // Caută în agenții adiționali
+        import('@/app/agentConfigs/additionalAgents').then(({ additionalAgents }) => {
+          additionalAgents.forEach(agent => {
+            if (agentNames.includes(agent.name) && !foundAgents.find(a => a.name === agent.name)) {
+              foundAgents.push(agent);
+            }
+          });
+          
+          if (foundAgents.length > 0) {
+            setCustomAgentSet(foundAgents);
+            setSelectedAgentName(foundAgents[0].name);
+            setSelectedAgentConfigSet(foundAgents);
+          }
+        });
+      } catch (e) {
+        console.error('Error loading saved agent set:', e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    // If we have a custom agent set, use it (prioritize custom agents)
+    if (customAgentSet && customAgentSet.length > 0) {
+      const agentKeyToUse = customAgentSet[0]?.name || "";
+      setSelectedAgentName(agentKeyToUse);
+      setSelectedAgentConfigSet(customAgentSet);
+      return;
+    }
+
+    // Check if there's a saved agent set in localStorage
+    if (typeof window !== 'undefined') {
+      const savedAgentSet = localStorage.getItem('selectedAgentSet');
+      if (savedAgentSet) {
+        try {
+          const agentNames = JSON.parse(savedAgentSet);
+          
+          // Try to find agents from all available sets
+          const foundAgents: RealtimeAgent[] = [];
+          
+          // Search in predefined scenarios
+          Object.values(allAgentSets).forEach(agentSet => {
+            agentSet.forEach(agent => {
+              if (agentNames.includes(agent.name) && !foundAgents.find(a => a.name === agent.name)) {
+                foundAgents.push(agent);
+              }
+            });
+          });
+          
+          // Search in additional agents
+          import('@/app/agentConfigs/additionalAgents').then(({ additionalAgents }) => {
+            additionalAgents.forEach(agent => {
+              if (agentNames.includes(agent.name) && !foundAgents.find(a => a.name === agent.name)) {
+                foundAgents.push(agent);
+              }
+            });
+            
+            if (foundAgents.length > 0) {
+              setCustomAgentSet(foundAgents);
+              setSelectedAgentName(foundAgents[0].name);
+              setSelectedAgentConfigSet(foundAgents);
+              return;
+            }
+          });
+        } catch (e) {
+          console.error('Error loading saved agent set:', e);
+        }
+      }
+    }
+
+    // Otherwise use predefined scenarios
     let finalAgentConfig = searchParams.get("agentConfig");
     if (!finalAgentConfig || !allAgentSets[finalAgentConfig]) {
       finalAgentConfig = defaultAgentSetKey;
@@ -148,13 +249,14 @@ function App() {
 
     setSelectedAgentName(agentKeyToUse);
     setSelectedAgentConfigSet(agents);
-  }, [searchParams]);
+  }, [searchParams, customAgentSet]);
 
   useEffect(() => {
     if (selectedAgentName && sessionStatus === "DISCONNECTED") {
+      console.log('useEffect: Connecting with agent:', selectedAgentName, 'customAgentSet:', customAgentSet?.map(a => a.name));
       connectToRealtime();
     }
-  }, [selectedAgentName]);
+  }, [selectedAgentName, customAgentSet]);
 
   useEffect(() => {
     if (
@@ -196,7 +298,17 @@ function App() {
 
   const connectToRealtime = async () => {
     const agentSetKey = searchParams.get("agentConfig") || "default";
-    if (sdkScenarioMap[agentSetKey]) {
+    
+    // Use custom agent set if available, otherwise use predefined scenarios
+    let agentsToUse: RealtimeAgent[] | null = null;
+    
+    if (customAgentSet && customAgentSet.length > 0) {
+      agentsToUse = customAgentSet;
+    } else if (sdkScenarioMap[agentSetKey]) {
+      agentsToUse = sdkScenarioMap[agentSetKey];
+    }
+    
+    if (agentsToUse) {
       if (sessionStatus !== "DISCONNECTED") return;
       setSessionStatus("CONNECTING");
 
@@ -205,14 +317,17 @@ function App() {
         if (!EPHEMERAL_KEY) return;
 
         // Ensure the selectedAgentName is first so that it becomes the root
-        const reorderedAgents = [...sdkScenarioMap[agentSetKey]];
+        const reorderedAgents = [...agentsToUse];
         const idx = reorderedAgents.findIndex((a) => a.name === selectedAgentName);
         if (idx > 0) {
           const [agent] = reorderedAgents.splice(idx, 1);
           reorderedAgents.unshift(agent);
         }
 
-        const companyName = agentSetKey === 'customerServiceRetail'
+        // Use a generic company name for custom agent sets
+        const companyName = customAgentSet && customAgentSet.length > 0
+          ? 'Servicii Consultanță'
+          : agentSetKey === 'customerServiceRetail'
           ? customerServiceRetailCompanyName
           : chatSupervisorCompanyName;
         const guardrail = createModerationGuardrail(companyName);
@@ -434,7 +549,7 @@ function App() {
 
   return (
     <div className="text-base flex flex-col h-screen bg-gray-100 text-gray-800 relative">
-      <div className="p-5 text-lg font-semibold flex justify-between items-center">
+      <div className="p-5 text-lg font-semibold flex justify-between items-center bg-white border-b border-gray-200 shadow-sm">
         <div
           className="flex items-center cursor-pointer"
           onClick={() => window.location.reload()}
@@ -449,10 +564,42 @@ function App() {
             />
           </div>
           <div>
-            Realtime API <span className="text-gray-500">Agents</span>
+            Realtime API <span className="text-gray-700">Agents</span>
           </div>
         </div>
-        <div className="flex items-center">
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={() => setShowAgentManager(true)}
+            className="bg-purple-600 text-white px-4 py-1 rounded-lg hover:bg-purple-700 text-sm font-medium"
+            title="Configurează și adaugă agenți AI"
+          >
+            ⚙️ Gestionare Agenți
+          </button>
+          
+          <button
+            onClick={() => setShowDashboard(true)}
+            className="bg-purple-600 text-white px-4 py-1 rounded-lg hover:bg-purple-700 text-sm font-medium"
+            title="Deschide Dashboard"
+          >
+            📊 Dashboard
+          </button>
+          
+          <button
+            onClick={() => setShowPhoneAgentConfig(true)}
+            className="bg-orange-600 text-white px-4 py-1 rounded-lg hover:bg-orange-700 text-sm font-medium"
+            title="Configurează agentul pentru apeluri telefonice"
+          >
+            📱 Config Agent Telefonie
+          </button>
+          
+          <button
+            onClick={() => setShowMakeCall(true)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-semibold shadow-md"
+            title="Fă un apel telefonic"
+          >
+            📞 Apelare
+          </button>
+          
           <label className="flex items-center text-base gap-1 mr-2 font-medium">
             Scenario
           </label>
@@ -468,7 +615,7 @@ function App() {
                 </option>
               ))}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-gray-600">
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-gray-800">
               <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                 <path
                   fillRule="evenodd"
@@ -492,11 +639,11 @@ function App() {
                 >
                   {selectedAgentConfigSet?.map((agent) => (
                     <option key={agent.name} value={agent.name}>
-                      {agent.name}
+                      {agent.name} {agent.voice ? `(${agent.voice})` : ''}
                     </option>
                   ))}
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-gray-600">
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-gray-800">
                   <svg
                     className="h-4 w-4"
                     viewBox="0 0 20 20"
@@ -544,6 +691,76 @@ function App() {
         codec={urlCodec}
         onCodecChange={handleCodecChange}
       />
+
+      {showAgentManager && (
+        <AgentManager
+          onAgentSetChange={(agents) => {
+            console.log('AgentManager: Applying agents:', agents.map(a => `${a.name} (${a.voice})`));
+            
+            // Salvează numele agenților în localStorage
+            if (typeof window !== 'undefined') {
+              const agentNames = agents.map(a => a.name);
+              localStorage.setItem('selectedAgentSet', JSON.stringify(agentNames));
+              console.log('Saved agent set to localStorage:', agentNames);
+              
+              // Șterge agentConfig din URL pentru a forța folosirea agenților custom
+              const url = new URL(window.location.toString());
+              url.searchParams.delete('agentConfig');
+              window.history.replaceState({}, '', url.toString());
+            }
+            
+            // Setează noii agenți imediat
+            setCustomAgentSet(agents);
+            if (agents.length > 0) {
+              const firstAgent = agents[0];
+              console.log('Setting agent:', firstAgent.name, 'voice:', firstAgent.voice);
+              setSelectedAgentName(firstAgent.name);
+              setSelectedAgentConfigSet(agents);
+            }
+            
+            // Deconectează și reconectează dacă este activă sesiunea
+            if (sessionStatus === "CONNECTED" || sessionStatus === "CONNECTING") {
+              console.log('Disconnecting current session to reconnect with new agents...');
+              disconnectFromRealtime();
+              // Reconectează după deconectare
+              setTimeout(() => {
+                if (agents.length > 0) {
+                  console.log('Reconnecting with new agent:', agents[0].name);
+                  connectToRealtime();
+                }
+              }, 1000);
+            }
+          }}
+          onClose={() => setShowAgentManager(false)}
+        />
+      )}
+
+      {showDashboard && (
+        <Dashboard
+          onClose={() => setShowDashboard(false)}
+        />
+      )}
+
+      {showMakeCall && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 relative">
+            <button
+              onClick={() => setShowMakeCall(false)}
+              className="absolute top-4 right-4 text-gray-700 hover:text-gray-700 text-xl"
+              title="Închide"
+            >
+              ×
+            </button>
+            <MakeCall />
+          </div>
+        </div>
+      )}
+
+      {showPhoneAgentConfig && (
+        <FlowEditorModal
+          onClose={() => setShowPhoneAgentConfig(false)}
+        />
+      )}
     </div>
   );
 }

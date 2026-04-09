@@ -1,0 +1,67 @@
+{
+  "callSid": "CAd7423af4bbceee2732050985a8015a0b",
+  "phoneNumber": "unknown",
+  "callStartTime": "2026-02-19T10:24:34.260Z",
+  "callEndTime": "2026-02-19T10:24:56.109Z",
+  "durationSeconds": 22,
+  "questions": [
+    "Doriti o programare?"
+  ],
+  "answers": [
+    {
+      "questionIndex": 0,
+      "question": "Doriți o programare?",
+      "answer": "Nu dorește o programare.",
+      "timestamp": "2026-02-19T10:24:44.429Z"
+    },
+    {
+      "questionIndex": 1,
+      "question": "Cu ce vă pot ajuta atunci?",
+      "answer": "Nu are nevoie de ajutor.",
+      "timestamp": "2026-02-19T10:24:49.465Z"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "caller",
+      "text": "Hvala.",
+      "timestamp": "2026-02-19T10:24:38.601Z"
+    },
+    {
+      "role": "agent",
+      "text": "Salut Daniel",
+      "timestamp": "2026-02-19T10:24:38.698Z"
+    },
+    {
+      "role": "caller",
+      "text": "Salve.",
+      "timestamp": "2026-02-19T10:24:39.877Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriți o programare?",
+      "timestamp": "2026-02-19T10:24:40.222Z"
+    },
+    {
+      "role": "caller",
+      "text": "Ne.",
+      "timestamp": "2026-02-19T10:24:44.380Z"
+    },
+    {
+      "role": "agent",
+      "text": "Cu ce vă pot ajuta atunci?",
+      "timestamp": "2026-02-19T10:24:45.236Z"
+    },
+    {
+      "role": "caller",
+      "text": "Нищо.",
+      "timestamp": "2026-02-19T10:24:49.180Z"
+    },
+    {
+      "role": "agent",
+      "text": "Bine, o zi bună!",
+      "timestamp": "2026-02-19T10:24:50.695Z"
+    }
+  ],
+  "status": "partial"
+}

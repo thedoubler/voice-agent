@@ -1,0 +1,99 @@
+{
+  "id": "08f208f5-e14f-43c2-9b68-90cd075a64be",
+  "name": "Script Apel",
+  "language": "Romanian",
+  "voice": "alloy",
+  "instructions": "You are a phone assistant. Speak Romanian.\n- Be short\n- Keep ALL responses to 1-2 short sentences maximum\n- Be direct and to the point, no filler words\n- Never repeat what the caller said back to them\n- Answer questions briefly, then move on\n- Do not over-explain or give long lists unless explicitly asked",
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "startNode",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "data": {
+        "nodeType": "start",
+        "label": "Start"
+      }
+    },
+    {
+      "id": "migrated-greeting",
+      "type": "greetingNode",
+      "position": {
+        "x": 300,
+        "y": 150
+      },
+      "data": {
+        "nodeType": "greeting",
+        "label": "Salutare",
+        "text": "Salut Vio"
+      }
+    },
+    {
+      "id": "migrated-q1",
+      "type": "questionNode",
+      "position": {
+        "x": 300,
+        "y": 300
+      },
+      "data": {
+        "nodeType": "question",
+        "label": "Programare",
+        "text": "Doriti o programare?",
+        "responseType": "yes_no"
+      }
+    },
+    {
+      "id": "migrated-closing",
+      "type": "messageNode",
+      "position": {
+        "x": 300,
+        "y": 450
+      },
+      "data": {
+        "nodeType": "message",
+        "label": "Incheiere",
+        "text": "Va multumesc!"
+      }
+    },
+    {
+      "id": "end-1",
+      "type": "endNode",
+      "position": {
+        "x": 300,
+        "y": 600
+      },
+      "data": {
+        "nodeType": "end",
+        "label": "Sfarsit",
+        "text": "La revedere!"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-start-1-migrated-greeting",
+      "source": "start-1",
+      "target": "migrated-greeting"
+    },
+    {
+      "id": "e-migrated-greeting-migrated-q1",
+      "source": "migrated-greeting",
+      "target": "migrated-q1"
+    },
+    {
+      "id": "e-migrated-q1-migrated-closing",
+      "source": "migrated-q1",
+      "target": "migrated-closing"
+    },
+    {
+      "id": "e-migrated-closing-end-1",
+      "source": "migrated-closing",
+      "target": "end-1"
+    }
+  ],
+  "isActive": true,
+  "createdAt": "2026-03-02T21:24:01.357Z",
+  "updatedAt": "2026-03-02T21:24:01.357Z"
+}

@@ -92,7 +92,7 @@ function BottomToolbar({
           className={
             (isPTTUserSpeaking ? "bg-gray-300" : "bg-gray-200") +
             " py-1 px-4 cursor-pointer rounded-md" +
-            (!isPTTActive ? " bg-gray-100 text-gray-400" : "")
+            (!isPTTActive ? " bg-gray-100 text-gray-700" : "")
           }
         >
           Talk

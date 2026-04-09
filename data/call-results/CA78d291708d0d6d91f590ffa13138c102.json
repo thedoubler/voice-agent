@@ -1,0 +1,46 @@
+{
+  "callSid": "CA78d291708d0d6d91f590ffa13138c102",
+  "phoneNumber": "unknown",
+  "callStartTime": "2026-03-18T15:19:08.658Z",
+  "callEndTime": "2026-03-18T15:19:19.798Z",
+  "durationSeconds": 11,
+  "questions": [
+    "Doriti o programare?"
+  ],
+  "answers": [
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Nu",
+      "timestamp": "2026-03-18T15:19:14.411Z"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Salut Vio! Doriti o programare?",
+      "timestamp": "2026-03-18T15:19:12.726Z"
+    },
+    {
+      "role": "caller",
+      "text": "Нуп.",
+      "timestamp": "2026-03-18T15:19:14.123Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc! La revedere!",
+      "timestamp": "2026-03-18T15:19:15.694Z"
+    },
+    {
+      "role": "caller",
+      "text": "อะไร?",
+      "timestamp": "2026-03-18T15:19:17.769Z"
+    },
+    {
+      "role": "agent",
+      "text": "La revedere!",
+      "timestamp": "2026-03-18T15:19:18.202Z"
+    }
+  ],
+  "status": "completed"
+}

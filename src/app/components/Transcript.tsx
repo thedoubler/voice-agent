@@ -128,7 +128,7 @@ function Transcript({
               const isBracketedMessage =
                 title.startsWith("[") && title.endsWith("]");
               const messageStyle = isBracketedMessage
-                ? 'italic text-gray-400'
+                ? 'italic text-gray-800'
                 : '';
               const displayTitle = isBracketedMessage
                 ? title.slice(1, -1)
@@ -144,7 +144,7 @@ function Transcript({
                     >
                       <div
                         className={`text-xs ${
-                          isUser ? "text-gray-400" : "text-gray-500"
+                          isUser ? "text-gray-800" : "text-gray-700"
                         } font-mono`}
                       >
                         {timestamp}
@@ -165,7 +165,7 @@ function Transcript({
               return (
                 <div
                   key={itemId}
-                  className="flex flex-col justify-start items-start text-gray-500 text-sm"
+                  className="flex flex-col justify-start items-start text-gray-700 text-sm"
                 >
                   <span className="text-xs font-mono">{timestamp}</span>
                   <div
@@ -176,7 +176,7 @@ function Transcript({
                   >
                     {data && (
                       <span
-                        className={`text-gray-400 mr-1 transform transition-transform duration-200 select-none font-mono ${
+                        className={`text-gray-800 mr-1 transform transition-transform duration-200 select-none font-mono ${
                           expanded ? "rotate-90" : "rotate-0"
                         }`}
                       >
@@ -199,7 +199,7 @@ function Transcript({
               return (
                 <div
                   key={itemId}
-                  className="flex justify-center text-gray-500 text-sm italic font-mono"
+                  className="flex justify-center text-gray-700 text-sm italic font-mono"
                 >
                   Unknown item type: {type}{" "}
                   <span className="ml-2 text-xs">{timestamp}</span>

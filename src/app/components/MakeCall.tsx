@@ -118,11 +118,11 @@ export default function MakeCall() {
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
             disabled={isCalling}
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-700 mt-1">
             Format: +[cod țară][număr] (ex: +40766356935)
           </p>
           {twilioPhoneNumber && (
-            <p className="text-xs text-gray-600 mt-1">
+            <p className="text-xs text-gray-800 mt-1">
               Apel din: {twilioPhoneNumber}
             </p>
           )}

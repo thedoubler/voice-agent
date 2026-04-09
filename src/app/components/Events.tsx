@@ -76,7 +76,7 @@ function Events({ isExpanded }: EventsProps) {
                         {log.eventName}
                       </span>
                     </div>
-                    <div className="text-gray-500 ml-1 text-xs whitespace-nowrap">
+                    <div className="text-gray-700 ml-1 text-xs whitespace-nowrap">
                       {log.timestamp}
                     </div>
                   </div>

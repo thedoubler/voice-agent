@@ -4,6 +4,7 @@ import React, {
   createContext,
   useContext,
   useState,
+  useEffect,
   FC,
   PropsWithChildren,
 } from "react";
@@ -28,6 +29,62 @@ const TranscriptContext = createContext<TranscriptContextValue | undefined>(unde
 
 export const TranscriptProvider: FC<PropsWithChildren> = ({ children }) => {
   const [transcriptItems, setTranscriptItems] = useState<TranscriptItem[]>([]);
+
+  // Salvează transcripturile în localStorage când se finalizează o conversație
+  useEffect(() => {
+    if (transcriptItems.length === 0) return;
+
+    // Verifică dacă toate mesajele sunt finalizate (status: DONE)
+    const allDone = transcriptItems
+      .filter(item => item.type === 'MESSAGE')
+      .every(item => item.status === 'DONE');
+
+    if (allDone && transcriptItems.filter(item => item.type === 'MESSAGE').length > 0) {
+      // Construiește un entry de conversație
+      const messages = transcriptItems.filter(item => item.type === 'MESSAGE');
+      const userMessages = messages.filter(m => m.role === 'user');
+      const assistantMessages = messages.filter(m => m.role === 'assistant');
+
+      if (userMessages.length > 0 && assistantMessages.length > 0) {
+        // Găsește agentul din breadcrumb
+        const agentBreadcrumb = transcriptItems.find(
+          item => item.type === 'BREADCRUMB' && item.title?.includes('Agent:')
+        );
+        const agentName = agentBreadcrumb?.data?.name || 'unknown';
+
+        const conversationEntry = {
+          id: `conv-${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          agentName,
+          userMessage: userMessages.map(m => m.title).join(' '),
+          agentResponse: assistantMessages.map(m => m.title).join(' '),
+          duration: messages.length > 0 
+            ? Date.now() - (messages[0]?.createdAtMs || Date.now())
+            : 0,
+        };
+
+        // Salvează în localStorage
+        try {
+          const existing = localStorage.getItem('transcriptHistory');
+          const history = existing ? JSON.parse(existing) : [];
+          
+          // Verifică dacă această conversație nu există deja
+          const exists = history.some((h: any) => 
+            h.agentName === conversationEntry.agentName &&
+            h.userMessage === conversationEntry.userMessage &&
+            Math.abs(new Date(h.timestamp).getTime() - new Date(conversationEntry.timestamp).getTime()) < 5000
+          );
+
+          if (!exists) {
+            history.push(conversationEntry);
+            localStorage.setItem('transcriptHistory', JSON.stringify(history));
+          }
+        } catch (e) {
+          console.error('Error saving transcript:', e);
+        }
+      }
+    }
+  }, [transcriptItems]);
 
   function newTimestampPretty(): string {
     const now = new Date();

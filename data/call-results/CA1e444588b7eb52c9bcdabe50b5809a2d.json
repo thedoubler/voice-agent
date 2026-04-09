@@ -1,0 +1,52 @@
+{
+  "callSid": "CA1e444588b7eb52c9bcdabe50b5809a2d",
+  "phoneNumber": "unknown",
+  "callStartTime": "2026-02-18T18:18:26.726Z",
+  "callEndTime": "2026-02-18T18:19:29.874Z",
+  "durationSeconds": 63,
+  "questions": [],
+  "answers": [],
+  "transcript": [
+    {
+      "role": "caller",
+      "text": "aló?",
+      "timestamp": "2026-02-18T18:18:32.167Z"
+    },
+    {
+      "role": "caller",
+      "text": "Nu franceză, română, vorbești română?",
+      "timestamp": "2026-02-18T18:18:40.159Z"
+    },
+    {
+      "role": "caller",
+      "text": "Îmi recomand niște filme la care să mă uit mâine.",
+      "timestamp": "2026-02-18T18:18:50.188Z"
+    },
+    {
+      "role": "caller",
+      "text": "Да.",
+      "timestamp": "2026-02-18T18:18:55.395Z"
+    },
+    {
+      "role": "caller",
+      "text": "Ceva documentar sau politic.",
+      "timestamp": "2026-02-18T18:19:04.160Z"
+    },
+    {
+      "role": "caller",
+      "text": "Да, вижу.",
+      "timestamp": "2026-02-18T18:19:07.056Z"
+    },
+    {
+      "role": "caller",
+      "text": "Pocta tačumpik.",
+      "timestamp": "2026-02-18T18:19:11.633Z"
+    },
+    {
+      "role": "caller",
+      "text": "Ok, spusă, stați un pic, acum.",
+      "timestamp": "2026-02-18T18:19:26.017Z"
+    }
+  ],
+  "status": "completed"
+}

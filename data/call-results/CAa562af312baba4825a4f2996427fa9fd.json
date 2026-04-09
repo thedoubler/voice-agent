@@ -1,0 +1,148 @@
+{
+  "callSid": "CAa562af312baba4825a4f2996427fa9fd",
+  "phoneNumber": "unknown",
+  "callStartTime": "2026-03-02T15:45:48.810Z",
+  "callEndTime": "2026-03-02T15:46:51.404Z",
+  "durationSeconds": 63,
+  "questions": [
+    "Doriti o programare?"
+  ],
+  "answers": [
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Da, doresc o programare.",
+      "timestamp": "2026-03-02T15:46:01.587Z"
+    },
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Da, o programare la dentist.",
+      "timestamp": "2026-03-02T15:46:11.989Z"
+    },
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Da, la dentist.",
+      "timestamp": "2026-03-02T15:46:36.057Z"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "caller",
+      "text": "Halo?",
+      "timestamp": "2026-03-02T15:45:52.797Z"
+    },
+    {
+      "role": "agent",
+      "text": "Salut Vio! Doriti o programare?",
+      "timestamp": "2026-03-02T15:45:53.560Z"
+    },
+    {
+      "role": "caller",
+      "text": "Da, doresc o programare.",
+      "timestamp": "2026-03-02T15:45:59.808Z"
+    },
+    {
+      "role": "caller",
+      "text": "Te poate?",
+      "timestamp": "2026-03-02T15:46:01.223Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:02.508Z"
+    },
+    {
+      "role": "caller",
+      "text": "Hallo?",
+      "timestamp": "2026-03-02T15:46:04.241Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriți o program",
+      "timestamp": "2026-03-02T15:46:04.464Z"
+    },
+    {
+      "role": "caller",
+      "text": "Alo?",
+      "timestamp": "2026-03-02T15:46:06.056Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriți o programare?",
+      "timestamp": "2026-03-02T15:46:06.182Z"
+    },
+    {
+      "role": "caller",
+      "text": "Aș dori o programare la dentist.",
+      "timestamp": "2026-03-02T15:46:11.888Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:13.299Z"
+    },
+    {
+      "role": "caller",
+      "text": "În data de 8 martie o programare la dentist aş dori.",
+      "timestamp": "2026-03-02T15:46:21.760Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:21.906Z"
+    },
+    {
+      "role": "caller",
+      "text": "Hallo?",
+      "timestamp": "2026-03-02T15:46:29.742Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriți o programare?",
+      "timestamp": "2026-03-02T15:46:30.498Z"
+    },
+    {
+      "role": "caller",
+      "text": "da la dentist.",
+      "timestamp": "2026-03-02T15:46:35.587Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:36.864Z"
+    },
+    {
+      "role": "caller",
+      "text": "În data de o martie.",
+      "timestamp": "2026-03-02T15:46:41.655Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:42.426Z"
+    },
+    {
+      "role": "caller",
+      "text": "Se poate?",
+      "timestamp": "2026-03-02T15:46:46.240Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:46.319Z"
+    },
+    {
+      "role": "caller",
+      "text": "Avez li.",
+      "timestamp": "2026-03-02T15:46:48.365Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:46:48.841Z"
+    }
+  ],
+  "status": "partial"
+}

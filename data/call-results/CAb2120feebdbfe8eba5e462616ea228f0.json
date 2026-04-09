@@ -1,0 +1,103 @@
+{
+  "callSid": "CAb2120feebdbfe8eba5e462616ea228f0",
+  "phoneNumber": "unknown",
+  "callStartTime": "2026-03-02T15:32:17.324Z",
+  "callEndTime": "2026-03-02T15:33:23.046Z",
+  "durationSeconds": 66,
+  "questions": [
+    "Doriti o programare?"
+  ],
+  "answers": [
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Da, doreste o programare.",
+      "timestamp": "2026-03-02T15:32:32.070Z"
+    },
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Da.",
+      "timestamp": "2026-03-02T15:32:47.673Z"
+    },
+    {
+      "questionIndex": 0,
+      "question": "Doriti o programare?",
+      "answer": "Nu mai doreste o programare.",
+      "timestamp": "2026-03-02T15:33:14.922Z"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "caller",
+      "text": "Halo?",
+      "timestamp": "2026-03-02T15:32:23.804Z"
+    },
+    {
+      "role": "agent",
+      "text": "Salut Dan! Doriti o programare?",
+      "timestamp": "2026-03-02T15:32:24.547Z"
+    },
+    {
+      "role": "caller",
+      "text": "Păi, da, cum s-ar putea?",
+      "timestamp": "2026-03-02T15:32:31.964Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:32:33.015Z"
+    },
+    {
+      "role": "caller",
+      "text": "Halo?",
+      "timestamp": "2026-03-02T15:32:43.878Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriti o programare?",
+      "timestamp": "2026-03-02T15:32:44.269Z"
+    },
+    {
+      "role": "caller",
+      "text": "Да.",
+      "timestamp": "2026-03-02T15:32:47.745Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:32:48.505Z"
+    },
+    {
+      "role": "caller",
+      "text": "Nu mai zice nimic. În ce dată?",
+      "timestamp": "2026-03-02T15:33:03.970Z"
+    },
+    {
+      "role": "agent",
+      "text": "Nu am primit o dată.",
+      "timestamp": "2026-03-02T15:33:04.395Z"
+    },
+    {
+      "role": "caller",
+      "text": "Naj...",
+      "timestamp": "2026-03-02T15:33:08.543Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriti o programare?",
+      "timestamp": "2026-03-02T15:33:08.765Z"
+    },
+    {
+      "role": "caller",
+      "text": "Atunci, nu, nu, nu mai vreau nicio programare. Bine, nu mai vreau.",
+      "timestamp": "2026-03-02T15:33:14.665Z"
+    },
+    {
+      "role": "agent",
+      "text": "Vă mulțumesc!",
+      "timestamp": "2026-03-02T15:33:15.664Z"
+    }
+  ],
+  "status": "partial"
+}

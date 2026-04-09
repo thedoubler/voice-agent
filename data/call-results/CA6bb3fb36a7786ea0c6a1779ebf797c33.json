@@ -1,0 +1,39 @@
+{
+  "callSid": "CA6bb3fb36a7786ea0c6a1779ebf797c33",
+  "phoneNumber": "unknown",
+  "callStartTime": "2026-03-02T15:29:06.299Z",
+  "callEndTime": "2026-03-02T15:29:21.442Z",
+  "durationSeconds": 15,
+  "questions": [
+    "Doriti o programare?"
+  ],
+  "answers": [],
+  "transcript": [
+    {
+      "role": "caller",
+      "text": "Ja.",
+      "timestamp": "2026-03-02T15:29:09.770Z"
+    },
+    {
+      "role": "agent",
+      "text": "Va multumesc!",
+      "timestamp": "2026-03-02T15:29:10.710Z"
+    },
+    {
+      "role": "caller",
+      "text": "Halo.",
+      "timestamp": "2026-03-02T15:29:15.774Z"
+    },
+    {
+      "role": "agent",
+      "text": "Doriti o programare?",
+      "timestamp": "2026-03-02T15:29:16.306Z"
+    },
+    {
+      "role": "caller",
+      "text": "No, molte grazie.",
+      "timestamp": "2026-03-02T15:29:20.001Z"
+    }
+  ],
+  "status": "no-questions"
+}

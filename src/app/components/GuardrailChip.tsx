@@ -41,7 +41,7 @@ export function GuardrailChip({
     case "PENDING":
       IconComponent = ClockIcon;
       label = "Pending";
-      textColorClass = "text-gray-600";
+      textColorClass = "text-gray-800";
       break;
     case "PASS":
       IconComponent = CheckCircledIcon;
@@ -56,7 +56,7 @@ export function GuardrailChip({
     default:
       IconComponent = ClockIcon;
       label = "Pending";
-      textColorClass = "text-gray-600";
+      textColorClass = "text-gray-800";
   }
 
   return (
@@ -91,7 +91,7 @@ export function GuardrailChip({
             </strong>
             <div>{guardrailResult.rationale}</div>
             {guardrailResult.testText && (
-              <blockquote className="mt-1 border-l-2 border-gray-300 pl-2 text-gray-400">
+              <blockquote className="mt-1 border-l-2 border-gray-300 pl-2 text-gray-800">
                 {guardrailResult.testText}
               </blockquote>
             )}

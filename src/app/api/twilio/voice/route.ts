@@ -69,7 +69,8 @@ export async function POST(request: NextRequest) {
       });
     }
     
-    const wsUrl = `${wsBaseUrl}/api/twilio/media-stream?callSid=${callSid}`;
+    const wsUrl = `${wsBaseUrl}/api/twilio/media-stream?callSid=${callSid}&phoneNumber=${encodeURIComponent(to || '')}`;
+
     
     console.log(`[Twilio Voice Webhook] Media Stream WebSocket URL: ${wsUrl}`);
     

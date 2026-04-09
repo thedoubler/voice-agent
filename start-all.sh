@@ -153,20 +153,18 @@ update_env_file() {
     
     # Backup .env
     cp .env .env.backup
-    
-    # Update or add NEXT_PUBLIC_BASE_URL
+
+    # Update or add NEXT_PUBLIC_BASE_URL using grep-filter + append (avoids sed newline issues)
     if grep -q "^NEXT_PUBLIC_BASE_URL=" .env; then
-        sed -i '' "s|^NEXT_PUBLIC_BASE_URL=.*|NEXT_PUBLIC_BASE_URL=$nextjs_url|" .env
-    else
-        echo "NEXT_PUBLIC_BASE_URL=$nextjs_url" >> .env
+        grep -v "^NEXT_PUBLIC_BASE_URL=" .env > .env.tmp && mv .env.tmp .env
     fi
-    
+    echo "NEXT_PUBLIC_BASE_URL=$nextjs_url" >> .env
+
     # Update or add TWILIO_WS_URL
     if grep -q "^TWILIO_WS_URL=" .env; then
-        sed -i '' "s|^TWILIO_WS_URL=.*|TWILIO_WS_URL=$ws_url_wss|" .env
-    else
-        echo "TWILIO_WS_URL=$ws_url_wss" >> .env
+        grep -v "^TWILIO_WS_URL=" .env > .env.tmp && mv .env.tmp .env
     fi
+    echo "TWILIO_WS_URL=$ws_url_wss" >> .env
     
     echo -e "${GREEN}✅ Updated .env:${NC}"
     echo -e "   NEXT_PUBLIC_BASE_URL=$nextjs_url"
@@ -202,9 +200,10 @@ if [ -z "$URLS" ]; then
     exit 1
 fi
 
-# Split the URLs
-NEXTJS_URL=$(echo "$URLS" | cut -d'|' -f1)
-WS_URL=$(echo "$URLS" | cut -d'|' -f2)
+# Extract only the line containing the pipe-separated URLs (last line with '|')
+URL_LINE=$(echo "$URLS" | grep '|' | tail -1)
+NEXTJS_URL=$(echo "$URL_LINE" | cut -d'|' -f1)
+WS_URL=$(echo "$URL_LINE" | cut -d'|' -f2)
 WS_URL_WSS=$(echo "$WS_URL" | sed 's|https://|wss://|')
 
 # Log URLs to file (always, even if empty)
